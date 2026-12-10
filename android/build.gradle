@@ -2,15 +2,13 @@ group = "com.example.biometric_auth_plugin"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    ext.kotlin_version = "1.8.22"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:8.1.0")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+        classpath("com.android.tools.build:gradle:9.3.1")
     }
 }
 
@@ -22,22 +20,24 @@ allprojects {
 }
 
 apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
 
 android {
+    // Secure biometric native engine
+    sourceSets {
+        main {
+            java.srcDirs += ['../native/android']
+        }
+    }
+
     if (project.android.hasProperty("namespace")) {
         namespace = "com.example.biometric_auth_plugin"
     }
 
-    compileSdk = 34
+    compileSdk = 36
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
     }
 
     sourceSets {
@@ -47,18 +47,18 @@ android {
 
     defaultConfig {
         minSdk = 21
+        consumerProguardFiles "consumer-rules.pro"
     }
 
     dependencies {
         // Dependencias para pruebas
-        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.jetbrains.kotlin:kotlin-test:2.4.20")
         testImplementation("org.mockito:mockito-core:5.0.0")
 
         // Dependencias principales
         implementation "androidx.biometric:biometric:1.1.0"       // API Biometric estable
         implementation "androidx.biometric:biometric-ktx:1.4.0-alpha02" // Extensiones KTX para Biometric
         implementation "androidx.core:core-ktx:1.10.1"            // Soporte Kotlin para AndroidX
-        implementation "org.jetbrains.kotlin:kotlin-stdlib:1.8.22" // Biblioteca estándar de Kotlin
     }
 
     testOptions {
@@ -71,5 +71,11 @@ android {
                 showStandardStreams = true
             }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }

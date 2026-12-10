@@ -1,0 +1,30 @@
+
+
+# Generated and local artifacts
+/.dart_tool/
+/build/
+/example/.dart_tool/
+/example/build/
+/example/ios/Pods/
+/example/android/.gradle/
+/example/android/local.properties
+**/.DS_Store
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Release and local artifacts
+**/.build/
+**/.idea/
+**/*.iml
+**/__pycache__/
+**/.gradle/
+**/.dart_tool/
+**/build/
+**/Pods/
+**/ephemeral/
+*.p8
+*.key
+key.properties
+local.properties

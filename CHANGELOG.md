@@ -1,3 +1,42 @@
+## 0.1.0
+
+- Introduce the SecureBiometrics cryptographic API.
+- Add native Android Keystore integration through JNI.
+- Add Apple Secure Enclave integration through FFI.
+- Add protected key creation, retrieval and deletion.
+- Add biometric-authorized ECDSA P-256 signatures.
+- Validate canonical Base64 challenges and DER signatures.
+- Introduce deterministic native key identifiers.
+- Add native operation coordination.
+- Add biometric enrollment settings integration.
+- Update Flutter, Dart and native build requirements.
+
+### Release hardening
+
+- Remove obsolete native authentication implementations.
+- Reject historical direct MethodChannel authentication.
+- Preserve the public platform version API.
+- Remove personal development team settings from the example.
+
+
+- Preserve JNI classes through consumer R8 rules.
+- Add iOS signing authorization guards.
+- Add physical-device cryptographic verification.
+- Restore native platform version handlers.
+- Reject unsupported legacy background authentication.
+- Reject the unused legacy useCrypto option.
+- Document platform requirements and migration limitations.
+
+### Compatibility
+
+- Secure Android operations require API 30 or newer.
+- The iOS deployment target is now iOS 15.
+- Existing keys may require explicit migration or
+  biometric re-enrollment.
+- See doc/SECURE_BIOMETRICS.md for validation status
+  and outstanding compatibility work.
+
+
 ## 0.0.3 - Soporte Completo para iOS
 
 ### 🚀 Nuevas Características:
@@ -51,6 +90,5 @@ Esta versión mejora la experiencia de autenticación y agrega nuevas funcionali
 - Soporte mejorado para múltiples intentos de autenticación con restricciones de tiempo.
 
 ---
-📌 **Notas:**  
+📌 **Notas:**
 Esta es la versión inicial del plugin. Se recomienda probarlo en dispositivos físicos para garantizar compatibilidad total.
-

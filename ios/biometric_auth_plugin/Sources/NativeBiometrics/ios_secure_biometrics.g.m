@@ -1,0 +1,1 @@
+../../../Classes/NativeInterop/ios_secure_biometrics.g.m
