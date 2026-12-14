@@ -108,8 +108,22 @@ public final class SecureKeyManager {
             throw failure("BIOMETRIC_BUSY");
         }
 
+        final KeyStore store;
+        final boolean exists;
+
         try {
-            return readPublicKey(openStore(), alias);
+            store = openStore();
+            exists = store.containsAlias(alias);
+        } catch (Exception error) {
+            throw failure("PUBLIC_KEY_UNAVAILABLE");
+        }
+
+        if (!exists) {
+            throw failure("KEY_NOT_FOUND");
+        }
+
+        try {
+            return readPublicKey(store, alias);
         } catch (Exception error) {
             throw failure("PUBLIC_KEY_UNAVAILABLE");
         }

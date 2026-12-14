@@ -464,6 +464,26 @@ static OSStatus RollbackGeneratedKey(
 
         @try {
 
+            OSStatus status = QueryKeyStatus(tag);
+
+            if (status == errSecItemNotFound) {
+                SetProbeError(
+                    error,
+                    status,
+                    @"KEY_NOT_FOUND"
+                );
+                return nil;
+            }
+
+            if (status != errSecSuccess) {
+                SetProbeError(
+                    error,
+                    status,
+                    @"PROTECTED_KEY_UNAVAILABLE"
+                );
+                return nil;
+            }
+
             privateKey = CopyIdentityCheckedKey(
                 tag,
                 context,

@@ -1,3 +1,22 @@
+## 0.1.1
+
+### Fixed
+
+- Preserve KEY_NOT_FOUND when a protected biometric key does not exist.
+- Distinguish missing keys from inaccessible or invalid protected keys.
+- Preserve Android Keystore and iOS Secure Enclave security controls.
+- Allow first-time biometric activation to create a new protected key
+  only when the native layer confirms that the key is missing.
+
+### Validation
+
+- Android API 33 native key lifecycle integration test passed.
+- Duplicate key creation rejected without replacing the original key.
+- Native biometric signature integration test passed.
+- Independent OpenSSL ECDSA P-256 SHA-256 verification passed.
+- Modified challenge and modified signature correctly rejected.
+- iOS native hardware validation remains pending.
+
 ## 0.1.0
 
 - Introduce the SecureBiometrics cryptographic API.

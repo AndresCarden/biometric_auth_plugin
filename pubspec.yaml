@@ -1,6 +1,6 @@
 name: biometric_auth_plugin
 description: Flutter plugin for protected biometric keys and native cryptographic authentication on Android and iOS.
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/AndresCarden/biometric_auth_plugin
 
 environment:

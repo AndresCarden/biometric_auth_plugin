@@ -85,6 +85,7 @@ final class NativeSecureBackend {
         final description = error.toString();
 
         const knownErrors = <String>[
+          'KEY_NOT_FOUND',
           'PROTECTED_KEY_UNAVAILABLE',
           'KEY_POLICY_REJECTED',
           'KEY_ID_MISMATCH',

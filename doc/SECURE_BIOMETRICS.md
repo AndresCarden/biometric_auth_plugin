@@ -104,3 +104,29 @@ Historical direct MethodChannel authentication handlers are unsupported. The pub
 Independent package-consumer validation remains pending.
 
 This package is not independently security-certified.
+
+## Protected key lookup contract (0.1.1)
+
+A missing protected key is reported as `KEY_NOT_FOUND`.
+
+This result is distinct from native storage access failures,
+invalidated keys and unavailable protected key material.
+
+Consumers must only attempt initial key creation after a confirmed
+missing-key result. Other native errors must remain fail-closed.
+
+Android uses the Android Keystore alias existence check.
+iOS uses the Security framework item lookup result.
+
+Existing protected keys must not be silently replaced.
+
+### Validation evidence
+
+- Android API 33: missing key, creation, public key retrieval,
+  duplicate rejection, original key preservation and deletion.
+- Native signing with a foreground Activity.
+- Independent OpenSSL ECDSA P-256 SHA-256 verification.
+- Negative verification with modified challenge and signature.
+
+iOS native Secure Enclave validation on physical hardware
+remains pending.
